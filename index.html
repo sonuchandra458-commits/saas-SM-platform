@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SubFlow - SaaS Subscription Management</title>
+    <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap)" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+   
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <h1>
+                <span class="logo-icon">⚡</span>
+                SubFlow
+            </h1>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-section-title">Main</div>
+                <a class="nav-item active" data-page="dashboard">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+                <a class="nav-item" data-page="subscriptions">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                    </svg>
+                    <span>Subscriptions</span>
+                    <span class="nav-badge">24</span>
+                </a>
+                <a class="nav-item" data-page="plans">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                    </svg>
+                    <span>Plans</span>
+                </a>
+                <a class="nav-item" data-page="billing">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                    </svg>
+                    <span>Billing</span>
+                </a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-section-title">Manage</div>
+                <a class="nav-item" data-page="customers">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+                    </svg>
+                    <span>Customers</span>
+                </a>
+                <a class="nav-item">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                    </svg>
+                    <span>Analytics</span>
+                </a>
+                <a class="nav-item">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                    <span>Settings</span>
+                </a>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <div class="search-bar">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                    <input type="text" placeholder="Search subscriptions, customers...">
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="header-btn">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                    </svg>
+                    <span class="notification-dot"></span>
+                </button>
+                <div class="user-menu">
+                    <div class="user-avatar">JD</div>
+                    <div class="user-info">
+                        <div class="user-name">John Doe</div>
+                        <div class="user-role">Admin</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Page -->
+        <section class="page-section active" id="dashboard">
+            <div class="page-content">
+                <div class="page-header">
+                    <div class="page-title">
+                        <h2>Dashboard</h2>
+                        <p>Welcome back! Here's what's happening with your subscriptions.</p>
+                    </div>
+                    <div class="page-actions">
+                        <button class="btn btn-secondary">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                            </svg>
+                            Export
+                        </button>
+                        <button class="btn btn-primary" onclick="openModal('newSubscription')">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                            </svg>
+                            New Subscription
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon blue">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                </svg>
+                            </div>
+                            <div class="stat-trend up">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                                </svg>
+                                +12.5%
+                            </div>
+                        </div>
+                        <div class="stat-value">2,847</div>
+                        <div class="stat-label">Active Subscribers</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon green">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <div class="stat-trend up">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                                </svg>
+                                +8.2%
+                            </div>
+                        </div>
+                        <div class="stat-value">$148,294</div>
+                        <div class="stat-label">Monthly Revenue</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon yellow">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                                </svg>
+                            </div>
+                            <div class="stat-trend down">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"/>
+                                </svg>
+                                -2.4%
+                            </div>
+                        </div>
+                        <div class="stat-value">4.2%</div>
+                        <div class="stat-label">Churn Rate</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon cyan">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <div class="stat-trend up">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                                </svg>
+                                +5.1%
+                            </div>
+                        </div>
+                        <div class="stat-value">$52.18</div>
+                        <div class="stat-label">Avg. Revenue per User</div>
+                    </div>
+                </div>
+
+                <div class="content-grid">
+                    <!-- Revenue Chart -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Revenue Overview</h3>
+                            <div class="tabs" style="margin: 0; padding: 2px;">
+                                <button class="tab active" style="padding: 6px 12px; font-size: 13px;">Monthly</button>
+                                <button class="tab" style="padding: 6px 12px; font-size: 13px;">Weekly</button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container" style="position: relative;">
+                                <div class="chart-bar" style="height: 45%;" data-value="$98K">
+                                    <span class="chart-label">Jan</span>
+                                </div>
+                                <div class="chart-bar" style="height: 62%;" data-value="$112K">
+                                    <span class="chart-label">Feb</span>
+                                </div>
+                                <div class="chart-bar" style="height: 55%;" data-value="$105K">
+                                    <span class="chart-label">Mar</span>
+                                </div>
+                                <div class="chart-bar" style="height: 70%;" data-value="$124K">
+                                    <span class="chart-label">Apr</span>
+                                </div>
+                                <div class="chart-bar" style="height: 78%;" data-value="$135K">
+                                    <span class="chart-label">May</span>
+                                </div>
+                                <div class="chart-bar" style="height: 85%;" data-value="$148K">
+                                    <span class="chart-label">Jun</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Recent Activity</h3>
+                            <button class="btn btn-secondary btn-sm">View All</button>
+                        </div>
+                        <div class="card-body" style="padding: 16px;">
+                            <div class="activity-list">
+                                <div class="activity-item">
+                                    <div class="activity-icon new">
+                                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="activity-content">
+                                        <h4>New subscription</h4>
+                                        <p>Acme Corp subscribed to Enterprise</p>
+                                    </div>
+                                    <span class="activity-time">2m ago</span>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon upgrade">
+                                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+                                        </svg>
+                                    </div>
+                                    <div class="activity-content">
+                                        <h4>Plan upgraded</h4>
+                                        <p>TechStart upgraded to Professional</p>
+                                    </div>
+                                    <span class="activity-time">15m ago</span>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon payment">
+                                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="activity-content">
+                                        <h4>Payment received</h4>
+                                        <p>$2,499 from GlobalTech Inc</p>
+                                    </div>
+                                    <span class="activity-time">1h ago</span>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon cancel">
+                                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                        </svg>
+                                    </div>
+                                    <div class="activity-content">
+                                        <h4>Subscription cancelled</h4>
+                                        <p>SmallBiz Ltd cancelled Starter plan</p>
+                                    </div>
+                                    <span class="activity-time">3h ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Subscriptions -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Recent Subscriptions</h3>
+                        <button class="btn btn-secondary btn-sm" onclick="navigateTo('subscriptions')">View All</button>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>Plan</th>
+                                    <th>Status</th>
+                                    <th>Amount</th>
+                                    <th>Next Billing</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="customer-cell">
+                                            <div class="customer-avatar" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">AC</div>
+                                            <div class="customer-info">
+                                                <h4>Acme Corporation</h4>
+                                                <p>acme@example.com</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><strong>Enterprise</strong></td>
+                                    <td><span class="badge badge-active"><span class="badge-dot"></span>Active</span></td>
+                                    <td><strong>$499/mo</strong></td>
+                                    <td>Jul 15, 2026</td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="action-btn" title="View">
+                                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                                </svg>
+                                            </button>
+                                            <button class="action-btn" title="Edit">
+                                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="customer-cell">
+                                            <div class="customer-avatar" style="background: linear-gradient(135deg, #10b981, #34d399);">TS</div>
+                                            <div class="customer-info">
+                                                <h4>TechStart Inc</h4>
+                                                <p>hello@techstart.io</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><strong>Professional</strong></td>
+                                    <td><span class="badge badge-active"><span class="badge-dot"></span>Active</span></td>
+                                    <td><strong>$199/mo</strong></td>
+                                    <td>Jul 22, 2026</td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="action-btn" title="View">
+                                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                                </svg>
+                                            </button>
+                                            <button class="action-btn" title="Edit">
+                                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="customer-cell">
+                                            <div class="customer-avatar" style="background: linear-gradient(135deg, #f59e0b, #fbbf24);">GI</div>
+                                            <div class="customer-info">
+                                                <h4>GlobalTech Inc</h4>
+                                                <p>contact@globaltech.com</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><strong>Enterprise</strong></td>
+                                    <td><span class="badge badge-trial"><span class="badge-dot"></span>Trial</span></td>
+                                    <td><strong>$499/mo</strong></td>
+                                    <td>Jul 1, 2026</td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="action-btn" title="View">
+                                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                                </svg>
+                                            </button>
+                                            <button class="action-btn" title="Edit">
+                                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="customer-cell">
+                                            <div class="customer-avatar" style="background: linear-gradient(135deg, #ef4444, #f87171);">SB</div>
+                                            <div class="customer-info">
+                                                <h4>SmallBiz Ltd</h4>
+                                                <p>info@smallbiz.co</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><strong>Starter</strong></td>
+                                    <td><span class="badge badge-cancelled"><span class="badge-dot"></span>Cancelled</span></td>
+                                    <td><strong>$49/mo</strong></td>
+                                    <td>—</td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="action-btn" title="View">
+                                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                                </svg>
+                                            </button>
+                                            <button class="action-btn" title="Reactivate">
+                                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Subscriptions Page -->
+        <section class="page-section" id="subscriptions">
+            <div class="page-content">
+                <div class="page-header">
+                    <div class="page-title">
+                        <h2>Subscriptions</h2>
+                        <p>Manage all customer subscriptions in one place.</p>
+                    </div>
+                    <div class="page-actions">
+                        <button class="btn btn-secondary">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+                            </svg>
+                            Filter
+                        </button>
+                        <button class="btn btn-primary" onclick="openModal('newSubscription')">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                            </svg>
+                            Add Subscription
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tabs">
+                    <button class="tab active">All (2,847)</button>
+                    <button class="tab">Active (2,156)</button>
+                    <button class="tab">Trial (324)</button>
+                    <button class="tab">Past Due (89)</button>
+                    <button class="tab">Cancelled (278)</button>
+                </div>
+
+                <div class="card">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>Plan</th>
+                                    <th>Status</th>
+                                    <th>Billing Cycle</th>
+                                    <th>Amount</th>
+                                    <th>Start Date</th>
+                                    <th>Next Billing</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="subscriptionsTable">
+                                <!-- Populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Plans Page -->
+        <section class="page-section" id="plans">
+            <div class="page-content">
+                <div class="page-header">
+                    <div class="page-title">
+                        <h2>Subscription Plans</h2>
+                        <p>Configure and manage your pricing plans.</p>
+                    </div>
+                    <div class="page-actions">
+                        <button class="btn btn-primary" onclick="openModal('newPlan')">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                            </svg>
+                            Create Plan
+                        </button>
+                    </div>
+                </div>
+
+                <div class="plans-grid">
+                    <div class="plan-card">
+                        <div class="plan-header">
+                            <h3 class="plan-name">Starter</h3>
+                            <div class="plan-price">
+                                <span class="currency">$</span>
+                                <span class="amount">49</span>
+                                <span class="period">/month</span>
+                            </div>
+                        </div>
+                        <div class="plan-features">
+                            <div class="plan-feature">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                Up to 5 team members
+                            </div>
+                            <div class="plan-feature">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                10GB storage
+                            </div>
+                            <div class="plan-feature">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                Basic analytics
+                            </div>
+                            <div class="plan-feature">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                Email support
+                            </div>
+                            <div class="plan-feature disabled">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                </svg>
+                                API access
+                            </div>
+                            <div class="plan-feature disabled">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                </svg>
+                                Custom integrations
+                            </div>
+                        </div>
+                        <button class="btn btn-secondary plan-cta" style="width: 100%;">Edit Plan</button>
+                    </div>
+
+                    <div class="plan-card popular">
+                        <span class="plan-badge">Most Popular</span>
+                        <div class="plan-header">
+                            <h3 class="plan-name">Professional</h3>
+                            <div class="plan-price">
+                                <span class="currency">$</span>
+                                <span class="amount">199</span>
+                                <span class="period">/month</span>
+                            </div>
+                        </div>
+                        <div class="plan-features">
+                            <div class="plan-feature">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                Up to 25 team members
+                            </div>
+                            <div class="plan-feature">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                100GB storage
+                            </div>
+                            <div class="plan-feature">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                Advanced analytics
+                            </div>
+                            <div class="plan-feature">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                Priority support
+                            </div>
+                            <div class="plan-feature">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                API access
+                            </div>
+                            <div class="plan-feature disabled">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                </svg>
+                                Custom integrations
+                            </div>
+                        </div>
+                        <button class="btn btn-primary plan-cta" style="width: 100%;">Edit Plan</button>
+                    </div>
+
+                    <div class="plan-card">
+                        <div class="plan-header">
+                            <h3 class="plan-name">Enterprise</h3>
+                            <div class="plan-price">
+                                <span class="currency">$</span>
+                                <span class="amount">499</span>
+                                <span class="period">/month</span>
+                            </div>
+                        </div>
+                        <div class="plan-features">
+                            <div class="plan-feature">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                Unlimited team members
+                            </div>
+                            <div class="plan-feature">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                Unlimited storage
+                            </div>
+                            <div class="plan-feature">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                Custom analytics
+                            </div>
+                            <div class="plan-feature">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                24/7 dedicated support
+                            </div>
+                            <div class="plan-feature">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                Full API access
+                            </div>
+                            <div class="plan-feature">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                Custom integrations
+                            </div>
+                        </div>
+                        <button class="btn btn-secondary plan-cta" style="width: 100%;">Edit Plan</button>
+                    </div>
+                </div>
+
+                <!-- Plan Usage Stats -->
+                <div class="content-grid" style="margin-top: 32px;">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Plan Distribution</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="usage-item">
+                                <div class="usage-header">
+                                    <span class="usage-label">Starter</span>
+                                    <span class="usage-value">847 subscribers (30%)</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 30%;"></div>
+                                </div>
+                            </div>
+                            <div class="usage-item">
+                                <div class="usage-header">
+                                    <span class="usage-label">Professional</span>
+                                    <span class="usage-value">1,423 subscribers (50%)</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 50%;"></div>
+                                </div>
+                            </div>
+                            <div class="usage-item">
+                                <div class="usage-header">
+                                    <span class="usage-label">Enterprise</span>
+                                    <span class="usage-value">577 subscribers (20%)</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 20%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Revenue by Plan</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="usage-item">
+                                <div class="usage-header">
+                                    <span class="usage-label">Enterprise</span>
+                                    <span class="usage-value">$287,923 (52%)</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 52%; background: linear-gradient(90deg, #10b981, #34d399);"></div>
+                                </div>
+                            </div>
+                            <div class="usage-item">
+                                <div class="usage-header">
+                                    <span class="usage-label">Professional</span>
+                                    <span class="usage-value">$283,177 (38%)</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 38%; background: linear-gradient(90deg, #10b981, #34d399);"></div>
+                                </div>
+                            </div>
+                            <div class="usage-item">
+                                <div class="usage-header">
+                                    <span class="usage-label">Starter</span>
+                                    <span class="usage-value">$41,503 (10%)</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 10%; background: linear-gradient(90deg, #10b981, #34d399);"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Billing Page -->
+        <section class="page-section" id="billing">
+            <div class="page-content">
+                <div class="page-header">
+                    <div class="page-title">
+                        <h2>Billing & Invoices</h2>
+                        <p>Track payments, invoices, and billing history.</p>
+                    </div>
+                    <div class="page-actions">
+                        <button class="btn btn-secondary">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                            </svg>
+                            Export Invoices
+                        </button>
+                        <button class="btn btn-primary">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                            </svg>
+                            Create Invoice
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Billing Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon green">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="stat-value">$612,603</div>
+                        <div class="stat-label">Total Revenue (YTD)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon blue">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="stat-value">1,247</div>
+                        <div class="stat-label">Invoices Issued</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon yellow">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="stat-value">$24,580</div>
+                        <div class="stat-label">Pending Payments</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon cyan">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="stat-value">98.2%</div>
+                        <div class="stat-label">Collection Rate</div>
+                    </div>
+                </div>
+
+                <div class="billing-grid">
+                    <!-- Recent Invoices -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Recent Invoices</h3>
+                            <button class="btn btn-secondary btn-sm">View All</button>
+                        </div>
+                        <div class="card-body" style="padding: 0;">
+                            <div class="invoice-row">
+                                <div class="invoice-info">
+                                    <div class="invoice-icon">
+                                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="invoice-details">
+                                        <h4>INV-2026-001247</h4>
+                                        <p>Acme Corporation</p>
+                                    </div>
+                                </div>
+                                <div class="invoice-amount">
+                                    <div class="amount">$499.00</div>
+                                    <span class="badge badge-active"><span class="badge-dot"></span>Paid</span>
+                                </div>
+                            </div>
+                            <div class="invoice-row">
+                                <div class="invoice-info">
+                                    <div class="invoice-icon">
+                                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="invoice-details">
+                                        <h4>INV-2026-001246</h4>
+                                        <p>TechStart Inc</p>
+                                    </div>
+                                </div>
+                                <div class="invoice-amount">
+                                    <div class="amount">$199.00</div>
+                                    <span class="badge badge-pending"><span class="badge-dot"></span>Pending</span>
+                                </div>
+                            </div>
+                            <div class="invoice-row">
+                                <div class="invoice-info">
+                                    <div class="invoice-icon">
+                                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="invoice-details">
+                                        <h4>INV-2026-001245</h4>
+                                        <p>GlobalTech Inc</p>
+                                    </div>
+                                </div>
+                                <div class="invoice-amount">
+                                    <div class="amount">$499.00</div>
+                                    <span class="badge badge-active"><span class="badge-dot"></span>Paid</span>
+                                </div>
+                            </div>
+                            <div class="invoice-row">
+                                <div class="invoice-info">
+                                    <div class="invoice-icon">
+                                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="invoice-details">
+                                        <h4>INV-2026-001244</h4>
+                                        <p>DataFlow Systems</p>
+                                    </div>
+                                </div>
+                                <div class="invoice-amount">
+                                    <div class="amount">$199.00</div>
+                                    <span class="badge badge-active"><span class="badge-dot"></span>Paid</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Methods & Upcoming -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Upcoming Renewals</h3>
+                        </div>
+                        <div class="card-body" style="padding: 0;">
+                            <div class="invoice-row">
+                                <div class="invoice-info">
+                                    <div class="invoice-icon" style="background: rgba(99, 102, 241, 0.1);">
+                                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: var(--primary);">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="invoice-details">
+                                        <h4>CloudBase Co</h4>
+                                        <p>Enterprise · Jun 20</p>
+                                    </div>
+                                </div>
+                                <div class="invoice-amount">
+                                    <div class="amount">$499.00</div>
+                                </div>
+                            </div>
+                            <div class="invoice-row">
+                                <div class="invoice-info">
+                                    <div class="invoice-icon" style="background: rgba(99, 102, 241, 0.1);">
+                                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: var(--primary);">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="invoice-details">
+                                        <h4>AppWorks Ltd</h4>
+                                        <p>Professional · Jun 22</p>
+                                    </div>
+                                </div>
+                                <div class="invoice-amount">
+                                    <div class="amount">$199.00</div>
+                                </div>
+                            </div>
+                            <div class="invoice-row">
+                                <div class="invoice-info">
+                                    <div class="invoice-icon" style="background: rgba(99, 102, 241, 0.1);">
+                                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: var(--primary);">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="invoice-details">
+                                        <h4>StartupXYZ</h4>
+                                        <p>Starter · Jun 25</p>
+                                    </div>
+                                </div>
+                                <div class="invoice-amount">
+                                    <div class="amount">$49.00</div>
+                                </div>
+                            </div>
+                            <div class="invoice-row">
+                                <div class="invoice-info">
+                                    <div class="invoice-icon" style="background: rgba(99, 102, 241, 0.1);">
+                                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: var(--primary);">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="invoice-details">
+                                        <h4>MegaCorp Inc</h4>
+                                        <p>Enterprise · Jun 28</p>
+                                    </div>
+                                </div>
+                                <div class="invoice-amount">
+                                    <div class="amount">$499.00</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Customers Page -->
+        <section class="page-section" id="customers">
+            <div class="page-content">
+                <div class="page-header">
+                    <div class="page-title">
+                        <h2>Customers</h2>
+                        <p>Manage your customer base and their subscriptions.</p>
+                    </div>
+                    <div class="page-actions">
+                        <button class="btn btn-primary" onclick="openModal('newCustomer')">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                            </svg>
+                            Add Customer
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>Company</th>
+                                    <th>Subscriptions</th>
+                                    <th>Total Spent</th>
+                                    <th>Joined</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customersTable">
+                                <!-- Populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- New Subscription Modal -->
+    <div class="modal-overlay" id="newSubscriptionModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>New Subscription</h3>
+                <button class="modal-close" onclick="closeModal('newSubscription')">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="newSubscriptionForm">
+                    <div class="form-group">
+                        <label>Customer</label>
+                        <select required>
+                            <option value="">Select a customer...</option>
+                            <option value="1">Acme Corporation</option>
+                            <option value="2">TechStart Inc</option>
+                            <option value="3">GlobalTech Inc</option>
+                            <option value="4">DataFlow Systems</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Plan</label>
+                        <select required>
+                            <option value="">Select a plan...</option>
+                            <option value="starter">Starter - $49/mo</option>
+                            <option value="professional">Professional - $199/mo</option>
+                            <option value="enterprise">Enterprise - $499/mo</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Billing Cycle</label>
+                            <select required>
+                                <option value="monthly">Monthly</option>
+                                <option value="quarterly">Quarterly</option>
+                                <option value="yearly">Yearly</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Start Date</label>
+                            <input type="date" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Trial Period (days)</label>
+                        <input type="number" placeholder="0" min="0" max="90">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('newSubscription')">Cancel</button>
+                <button class="btn btn-primary" onclick="createSubscription()">Create Subscription</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Plan Modal -->
+    <div class="modal-overlay" id="newPlanModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Create New Plan</h3>
+                <button class="modal-close" onclick="closeModal('newPlan')">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="newPlanForm">
+                    <div class="form-group">
+                        <label>Plan Name</label>
+                        <input type="text" placeholder="e.g., Business Pro" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Price (Monthly)</label>
+                            <input type="number" placeholder="99" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Price (Yearly)</label>
+                            <input type="number" placeholder="990" min="0">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea rows="3" placeholder="Describe the plan features..."></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Team Members</label>
+                            <input type="number" placeholder="10" min="1">
+                        </div>
+                        <div class="form-group">
+                            <label>Storage (GB)</label>
+                            <input type="number" placeholder="50" min="1">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('newPlan')">Cancel</button>
+                <button class="btn btn-primary">Create Plan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Customer Modal -->
+    <div class="modal-overlay" id="newCustomerModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Add New Customer</h3>
+                <button class="modal-close" onclick="closeModal('newCustomer')">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="newCustomerForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>First Name</label>
+                            <input type="text" placeholder="John" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name</label>
+                            <input type="text" placeholder="Doe" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="john@company.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Company Name</label>
+                        <input type="text" placeholder="Acme Inc">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" placeholder="+1 (555) 000-0000">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('newCustomer')">Cancel</button>
+                <button class="btn btn-primary">Add Customer</button>
+            </div>
+        </div>
+    </div>
+ <script defer src="script.js"></script>
+
+</body>
+
+</html>
